@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-5 mb-5 bg-white rounded-4 shadow-sm text-center">
+    <h1 class="display-5 fw-bold mb-3">Discover Stories</h1>
+    <form action="{{ url_for('home') }}" method="GET" class="input-group mt-2 mx-auto" style="max-width: 600px;">
+        <input type="text" name="q" class="form-control" placeholder="Search Title, Author, or ISBN...">
+        <button type="submit" class="btn btn-primary px-4">Search</button>
+    </form>
+</div>
+<div class="row">
+    {% for book in books %}
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+        <div class="card h-100 border-0 shadow-sm book-card" style="border-radius: 15px; cursor: pointer;" data-bs-toggle="modal" data-bs-target="#bookModal{{ book.id }}">
+            <img src="{{ book.image_url }}" class="card-img-top p-2" style="height: 280px; object-fit: cover; border-radius: 20px;">
+            <div class="card-body text-center">
+                <h6 class="fw-bold mb-1">{{ book.title }}</h6>
+                <p class="text-muted small mb-2">by {{ book.author }}</p>
+                <span class="h5 fw-bold text-primary">${{ "%.2f"|format(book.price) }}</span>
+            </div>
+        </div>
+        <div class="modal fade" id="bookModal{{ book.id }}" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 rounded-4 shadow p-3">
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-5"><img src="{{ book.image_url }}" class="img-fluid rounded-3 shadow-sm mb-3"></div>
+                            <div class="col-md-7">
+                                <h4 class="fw-bold">{{ book.title }}</h4>
+                                <p class="small text-secondary mb-4">{{ book.description or "Read the full story inside." }}</p>
+                                <form action="{{ url_for('add_to_cart', book_id=book.id) }}" method="POST">
+                                    <div class="mb-3">
+                                        <label class="small fw-bold">QUANTITY</label>
+                                        <input type="number" name="quantity" class="form-control bg-light border-0" value="1" min="1" max="10">
+                                    </div>
+                                    <h4 class="text-primary fw-bold mb-4">${{ "%.2f"|format(book.price) }}</h4>
+                                    <button type="submit" class="btn btn-primary w-100 py-2 rounded-pill fw-bold">Add to Cart</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<style>.book-card:hover { transform: translateY(-8px); transition: 0.3s; }</style>
+{% endblock %}

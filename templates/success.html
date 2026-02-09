@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-md-6 text-center">
+        <div class="card border-0 shadow-lg rounded-4 p-5">
+            <div class="display-1 mb-4">🎉</div>
+            <h1 class="fw-bold mb-3">Order Confirmed!</h1>
+            <p class="text-muted mb-4">Thank you for shopping with OBS. Your order details are below.</p>
+            <div class="bg-light rounded-4 p-4 mb-4 text-start">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Order ID:</span><span class="fw-bold">#{{ order.id }}</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span>Total Paid:</span><span class="fw-bold text-primary">${{ "%.2f"|format(order.total_price) }}</span>
+                </div>
+            </div>
+            <div class="d-grid gap-2">
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary py-3 rounded-pill fw-bold">Track My Delivery</a>
+                <a href="{{ url_for('home') }}" class="btn btn-link text-decoration-none">Back to Shop</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
